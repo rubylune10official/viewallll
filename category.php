@@ -33,6 +33,14 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="<?= e(url('')) ?>">Home</a>
+        <span>/</span>
+        <a href="<?= e(url('categories')) ?>">Categories</a>
+        <span>/</span>
+        <span><?= e($category['name']) ?></span>
+    </nav>
+
     <section class="category-banner">
         <?php if (!empty($category['thumbnail'])): ?>
             <img src="<?= e(media_url($category['thumbnail'])) ?>" alt="<?= e($category['name']) ?>" class="category-banner-thumb">
@@ -54,6 +62,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php if (empty($videos)): ?>
             <div class="empty-panel">
                 <p>No published videos in this category yet.</p>
+                <a href="<?= e(url('categories')) ?>" class="btn btn-outline">Browse Categories</a>
             </div>
         <?php else: ?>
             <div class="videos-grid">
