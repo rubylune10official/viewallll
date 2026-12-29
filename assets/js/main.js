@@ -8,12 +8,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initMobileDrawer() {
     const toggleBtn = document.getElementById('mobileNavToggle');
+    const searchTrigger = document.getElementById('mobileSearchToggle');
+    const searchInput = document.getElementById('mobileSearchInput');
     const drawer = document.getElementById('mobileDrawer');
     if (!toggleBtn || !drawer) return;
+
+    const iconOpen = toggleBtn.querySelector('.menu-icon-open');
+    const iconClose = toggleBtn.querySelector('.menu-icon-close');
 
     const setDrawerState = (open) => {
         drawer.classList.toggle('open', open);
         toggleBtn.setAttribute('aria-expanded', String(open));
+        if (iconOpen && iconClose) {
+            iconOpen.hidden = open;
+            iconClose.hidden = !open;
+        }
     };
 
     toggleBtn.addEventListener('click', (e) => {
@@ -21,8 +30,23 @@ function initMobileDrawer() {
         setDrawerState(!drawer.classList.contains('open'));
     });
 
+    if (searchTrigger) {
+        searchTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setDrawerState(true);
+            if (searchInput) {
+                setTimeout(() => searchInput.focus(), 40);
+            }
+        });
+    }
+
     document.addEventListener('click', (e) => {
-        if (drawer.classList.contains('open') && !drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
+        if (
+            drawer.classList.contains('open') &&
+            !drawer.contains(e.target) &&
+            !toggleBtn.contains(e.target) &&
+            (!searchTrigger || !searchTrigger.contains(e.target))
+        ) {
             setDrawerState(false);
         }
     });
