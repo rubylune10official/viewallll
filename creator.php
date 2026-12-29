@@ -33,6 +33,14 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="<?= e(url('')) ?>">Home</a>
+        <span>/</span>
+        <a href="<?= e(url('creators')) ?>">Creators</a>
+        <span>/</span>
+        <span><?= e($creator['name']) ?></span>
+    </nav>
+
     <section class="profile-header">
         <img src="<?= e(media_url($creator['profile_picture'])) ?>"
              alt="<?= e($creator['name']) ?>"
@@ -58,6 +66,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php if (empty($videos)): ?>
             <div class="empty-panel">
                 <p>No published videos for this creator yet.</p>
+                <a href="<?= e(url('creators')) ?>" class="btn btn-outline">Browse Creators</a>
             </div>
         <?php else: ?>
             <div class="videos-grid">
