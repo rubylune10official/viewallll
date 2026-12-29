@@ -79,9 +79,11 @@ require_once __DIR__ . '/includes/header.php';
             <a href="<?= e(url('creators')) ?>" class="section-link">All Creators →</a>
         </div>
         <?php if (empty($creators)): ?>
-            <p class="empty-msg">No active creators available yet.</p>
+            <div class="empty-panel">
+                <p>No active creators available yet.</p>
+            </div>
         <?php else: ?>
-            <div class="creators-grid">
+            <div class="creators-grid mobile-carousel">
                 <?php foreach ($creators as $creator): ?>
                     <?php render_creator_card($creator); ?>
                 <?php endforeach; ?>
@@ -96,9 +98,11 @@ require_once __DIR__ . '/includes/header.php';
             <a href="<?= e(url('categories')) ?>" class="section-link">All Categories →</a>
         </div>
         <?php if (empty($categories)): ?>
-            <p class="empty-msg">No active categories available yet.</p>
+            <div class="empty-panel">
+                <p>No active categories available yet.</p>
+            </div>
         <?php else: ?>
-            <div class="categories-grid">
+            <div class="categories-grid mobile-carousel">
                 <?php foreach ($categories as $category): ?>
                     <?php render_category_card($category); ?>
                 <?php endforeach; ?>
@@ -112,7 +116,9 @@ require_once __DIR__ . '/includes/header.php';
             <h2>Latest Videos</h2>
         </div>
         <?php if (empty($latestVideos)): ?>
-            <p class="empty-msg">No published videos available yet.</p>
+            <div class="empty-panel">
+                <p>No published videos available yet.</p>
+            </div>
         <?php else: ?>
             <div class="videos-grid">
                 <?php foreach ($latestVideos as $video): ?>
