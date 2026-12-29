@@ -25,21 +25,15 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="<?= e(url('')) ?>">Home</a>
-        <span>/</span>
-        <span>Search</span>
-    </nav>
-
     <div class="page-banner">
         <h1>Search</h1>
         <form action="<?= e(url('search')) ?>" method="GET" class="search-page-form">
-            <input type="search" name="q" value="<?= e($q) ?>" placeholder="Search video titles, creator names, or categories..." aria-label="Search query" autofocus>
+            <input type="search" name="q" value="<?= e($q) ?>" placeholder="Search video titles, creator names, or categories..." autofocus>
             <button type="submit" class="btn btn-primary">Search</button>
         </form>
         <?php if ($q !== ''): ?>
             <p class="search-summary">
-                Showing <strong><?= $totalFound ?></strong> result(s) for "<strong><?= e($q) ?></strong>"
+                Showing <?= $totalFound ?> result(s) for "<strong><?= e($q) ?></strong>"
             </p>
         <?php endif; ?>
     </div>
@@ -56,7 +50,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php else: ?>
         <?php if (!empty($creators)): ?>
             <section class="section-block">
-                <div class="section-header"><h2>Matching Creators (<?= count($creators) ?>)</h2></div>
+                <div class="section-header"><h2>Matching Creators</h2></div>
                 <div class="creators-grid">
                     <?php foreach ($creators as $c): ?>
                         <?php render_creator_card($c); ?>
@@ -67,7 +61,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <?php if (!empty($categories)): ?>
             <section class="section-block">
-                <div class="section-header"><h2>Matching Categories (<?= count($categories) ?>)</h2></div>
+                <div class="section-header"><h2>Matching Categories</h2></div>
                 <div class="categories-grid">
                     <?php foreach ($categories as $cat): ?>
                         <?php render_category_card($cat); ?>
@@ -78,7 +72,7 @@ require_once __DIR__ . '/includes/header.php';
 
         <?php if (!empty($videos)): ?>
             <section class="section-block">
-                <div class="section-header"><h2>Matching Videos (<?= count($videos) ?>)</h2></div>
+                <div class="section-header"><h2>Matching Videos</h2></div>
                 <div class="videos-grid">
                     <?php foreach ($videos as $v): ?>
                         <?php render_video_card($v); ?>
