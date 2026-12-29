@@ -19,18 +19,6 @@ $video = $res['data']['video'];
 $moreFromCreator = $res['data']['more_from_creator'] ?? [];
 $relatedVideos = $res['data']['related_videos'] ?? [];
 
-$embedUrl = $video['embed_url'] ?? '';
-$ext = strtolower(pathinfo((string)(parse_url($embedUrl, PHP_URL_PATH) ?? ''), PATHINFO_EXTENSION));
-$mimeMap = [
-    'mp4'  => 'video/mp4',
-    'm4v'  => 'video/mp4',
-    'webm' => 'video/webm',
-    'ogg'  => 'video/ogg',
-    'ogv'  => 'video/ogg',
-    'm3u8' => 'application/x-mpegURL',
-];
-$videoMime = $mimeMap[$ext] ?? '';
-
 $activeNav = '';
 $pageTitle = $video['title'];
 $metaDescription = !empty($video['description'])
@@ -42,76 +30,35 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="<?= e(url('')) ?>">Home</a>
-        <span>/</span>
-        <a href="<?= e(url('category/' . $video['category_slug'])) ?>"><?= e($video['category_name']) ?></a>
-        <span>/</span>
-        <span><?= e(mb_strimwidth($video['title'], 0, 50, '...')) ?></span>
-    </nav>
-
-    <div class="watch-layout" id="watchLayout">
+    <div class="watch-layout">
         <div class="watch-primary">
-            <!-- Responsive Cross-Device Video Player -->
+            <!-- Responsive Video Player -->
             <div class="player-wrapper">
                 <?php if (!empty($video['is_direct_video'])): ?>
-                    <video
-                        id="html5VideoPlayer"
-                        data-src="<?= e($embedUrl) ?>"
-                        controls
-                        playsinline
-                        webkit-playsinline
-                        preload="metadata"
-                        poster="<?= e(media_url($video['thumbnail'])) ?>"
-                        class="video-player-element">
-                        <?php if ($ext !== 'm3u8'): ?>
-                            <source src="<?= e($embedUrl) ?>"<?= $videoMime ? ' type="' . e($videoMime) . '"' : '' ?>>
-                        <?php endif; ?>
+                    <video controls playsinline preload="metadata" poster="<?= e(media_url($video['thumbnail'])) ?>" class="video-player-element">
+                        <source src="<?= e($video['embed_url']) ?>">
                         Your browser does not support HTML5 video playback.
                     </video>
-                    <div id="playerErrorOverlay" class="player-error-overlay" hidden>
-                        <p>This video could not be loaded on your connection or browser.</p>
-                        <button type="button" id="playerRetryBtn" class="btn btn-primary btn-sm">Retry Playback</button>
-                    </div>
                 <?php else: ?>
                     <iframe
-                        src="<?= e($embedUrl) ?>"
+                        src="<?= e($video['embed_url']) ?>"
                         title="<?= e($video['title']) ?>"
+                        loading="lazy"
                         width="100%"
                         height="100%"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
                         allowfullscreen
-                        webkitallowfullscreen
-                        mozallowfullscreen
                         class="video-iframe">
                     </iframe>
                 <?php endif; ?>
             </div>
 
             <div class="watch-details">
-                <div class="watch-top-row">
-                    <div class="watch-badges">
-                        <a href="<?= e(url('category/' . $video['category_slug'])) ?>" class="category-pill">
-                            <?= e($video['category_name']) ?>
-                        </a>
-                        <span class="watch-date">Published <?= e(format_date($video['created_at'])) ?></span>
-                    </div>
-
-                    <div class="watch-actions">
-                        <button type="button"
-                                id="shareVideoBtn"
-                                data-title="<?= e($video['title']) ?>"
-                                class="btn btn-outline btn-sm">
-                            Share
-                        </button>
-                        <button type="button"
-                                id="theaterToggleBtn"
-                                aria-pressed="false"
-                                class="btn btn-outline btn-sm theater-btn">
-                            Theater Mode
-                        </button>
-                    </div>
+                <div class="watch-badges">
+                    <a href="<?= e(url('category/' . $video['category_slug'])) ?>" class="category-pill">
+                        <?= e($video['category_name']) ?>
+                    </a>
+                    <span class="watch-date">Published <?= e(format_date($video['created_at'])) ?></span>
                 </div>
 
                 <h1 class="watch-title"><?= e($video['title']) ?></h1>
@@ -134,12 +81,7 @@ require_once __DIR__ . '/includes/header.php';
                 <?php if (!empty($video['description'])): ?>
                     <div class="watch-description">
                         <h2>Description</h2>
-                        <div id="watchDescContent" class="watch-description-content">
-                            <?= nl2br(e($video['description'])) ?>
-                        </div>
-                        <button type="button" id="descToggleBtn" class="desc-toggle-btn" aria-expanded="false" hidden>
-                            Show more
-                        </button>
+                        <p><?= nl2br(e($video['description'])) ?></p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -168,9 +110,7 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="related-list">
                         <?php foreach ($relatedVideos as $rv): ?>
                             <a href="<?= e(url('video/' . $rv['slug'])) ?>" class="related-item">
-                                <div class="related-thumb-wrap">
-                                    <img src="<?= e(media_url($rv['thumbnail'])) ?>" alt="<?= e($rv['title']) ?>" loading="lazy" class="related-thumb">
-                                </div>
+                                <img src="<?= e(media_url($rv['thumbnail'])) ?>" alt="<?= e($rv['title']) ?>" loading="lazy" class="related-thumb">
                                 <div class="related-meta">
                                     <h3><?= e($rv['title']) ?></h3>
                                     <span><?= e($rv['creator_name']) ?></span>
