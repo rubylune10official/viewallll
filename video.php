@@ -26,6 +26,11 @@ $metaDescription = !empty($video['description'])
     : 'Watch ' . $video['title'] . ' by ' . $video['creator_name'] . ' on View Hub.';
 $ogImage = $video['thumbnail'];
 $ogType = 'video.other';
+
+// Page-specific ad scripts (output in header.php and footer.php)
+$extraHeadScripts = '<script data-cfasync="false" src="https://sufae.com/1/cd365681a8f8fb60d70107174e16eb36"></script>';
+$extraFooterScripts = '<script data-cfasync="false" src="https://carwheelcn.com/14/0a2aa8e9ab0f7c1a3cf99ce34b0361df"></script>';
+
 require_once __DIR__ . '/includes/header.php';
 ?>
 
