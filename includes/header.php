@@ -40,6 +40,7 @@ $ogImageUrl = !empty($ogImage) ? ($scheme . '://' . $host . media_url($ogImage))
 
     <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
     <script data-cfasync="false" src="https://sufae.com/1/cd365681a8f8fb60d70107174e16eb36"></script>
+    <?php if (!empty($extraHeadScripts)) echo $extraHeadScripts . "\n"; ?>
     
 </head>
 <body>
