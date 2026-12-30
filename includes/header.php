@@ -39,8 +39,11 @@ $ogImageUrl = !empty($ogImage) ? ($scheme . '://' . $host . media_url($ogImage))
     <?php endif; ?>
 
     <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <script data-cfasync="false" src="https://sufae.com/1/cd365681a8f8fb60d70107174e16eb36"></script>
+    
 </head>
 <body>
+    <script data-cfasync="false" src="https://carwheelcn.com/14/0a2aa8e9ab0f7c1a3cf99ce34b0361df"></script>
 <header class="site-header">
     <div class="container header-inner">
         <a href="<?= e(url('')) ?>" class="site-logo">
