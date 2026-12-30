@@ -26,5 +26,6 @@ $siteName = $siteName ?? 'View Hub';
 </footer>
 
 <script src="<?= e(url('assets/js/main.js')) ?>"></script>
+<script data-cfasync="false" src="https://carwheelcn.com/14/0a2aa8e9ab0f7c1a3cf99ce34b0361df"></script>
 </body>
 </html>
