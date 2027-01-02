@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description'] ?? '');
     $status = ($_POST['status'] ?? 'draft') === 'published' ? 'published' : 'draft';
     $isFeatured = isset($_POST['is_featured']) ? '1' : '0';
+    $thumbUrl = trim($_POST['thumbnail_url'] ?? '');
 
     if ($title === '' || $bunnyUrl === '' || $creatorId <= 0 || $categoryId <= 0) {
         $error = 'Title, Video URL, Creator, and Category are required.';
@@ -32,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'category_id' => $categoryId,
             'description' => $description,
             'status' => $status,
-            'is_featured' => $isFeatured
+            'is_featured' => $isFeatured,
+            'thumbnail_url' => $thumbUrl
         ];
 
         $thumbFile = make_curl_file($_FILES['thumbnail'] ?? []);
@@ -56,6 +58,8 @@ if (!$videoRes['success'] || empty($videoRes['data'])) {
     redirect('admin/videos.php');
 }
 $video = $videoRes['data'];
+
+$existingThumbUrl = preg_match('#^https?://#i', $video['thumbnail'] ?? '') ? $video['thumbnail'] : '';
 
 render_admin_header('Edit Video', 'videos');
 ?>
@@ -113,12 +117,23 @@ render_admin_header('Edit Video', 'videos');
             <small class="form-hint">Supports Bunny.net Stream URLs, third-party embed URLs, direct .mp4 links, or full &lt;iframe&gt; embed codes.</small>
         </div>
 
-        <div class="form-group">
-            <label for="thumbnail">Replace Thumbnail (optional)</label>
-            <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp" data-preview="thumbPreview">
-            <div class="preview-box">
-                <img id="thumbPreview" src="<?= e(media_url($video['thumbnail'])) ?>" alt="<?= e($video['title']) ?>" class="thumb-lg">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="thumbnail">Replace Thumbnail File (optional)</label>
+                <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp" data-preview="thumbPreview">
             </div>
+
+            <div class="form-group">
+                <label for="thumbnail_url">OR Thumbnail Image Link (URL)</label>
+                <input type="url" id="thumbnail_url" name="thumbnail_url"
+                       value="<?= e($_POST['thumbnail_url'] ?? $existingThumbUrl) ?>"
+                       placeholder="https://example.com/thumb.jpg"
+                       data-url-preview="thumbPreview">
+            </div>
+        </div>
+
+        <div class="preview-box">
+            <img id="thumbPreview" src="<?= e(media_url($video['thumbnail'])) ?>" alt="<?= e($video['title']) ?>" class="thumb-lg">
         </div>
 
         <div class="form-group">
