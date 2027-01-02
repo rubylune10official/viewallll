@@ -26,9 +26,9 @@ $pagination = $res['data']['pagination'] ?? ['page' => 1, 'total_pages' => 1];
 $activeNav = 'creators';
 $pageTitle = $creator['name'];
 $metaDescription = !empty($creator['bio'])
-    ? mb_strimwidth($creator['bio'], 0, 155, '...')
+    ? truncate_text($creator['bio'], 155)
     : 'Watch videos by ' . $creator['name'] . ' on View Hub.';
-$ogImage = $creator['profile_picture'];
+$ogImage = $creator['profile_picture'] ?? '';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
