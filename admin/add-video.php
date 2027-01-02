@@ -17,11 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = ($_POST['status'] ?? 'published') === 'published' ? 'published' : 'draft';
     $isFeatured = isset($_POST['is_featured']) ? '1' : '0';
     $thumbFile = make_curl_file($_FILES['thumbnail'] ?? []);
+    $thumbUrl = trim($_POST['thumbnail_url'] ?? '');
 
     if ($title === '') {
         $error = 'Video title is required.';
-    } elseif (!$thumbFile) {
-        $error = 'Video thumbnail (JPG, PNG, WEBP) is required.';
+    } elseif (!$thumbFile && $thumbUrl === '') {
+        $error = 'Please upload a thumbnail image or paste a thumbnail image URL.';
     } elseif ($bunnyUrl === '') {
         $error = 'Video embed or stream URL is required.';
     } elseif ($creatorId <= 0) {
@@ -29,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($categoryId <= 0) {
         $error = 'Please select a category.';
     } else {
-        $res = admin_api('POST', '/admin/videos', [
+        $payload = [
             'title' => $title,
             'bunny_video_url' => $bunnyUrl,
             'creator_id' => $creatorId,
@@ -37,8 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'description' => $description,
             'status' => $status,
             'is_featured' => $isFeatured,
-            'thumbnail' => $thumbFile
-        ], true);
+            'thumbnail_url' => $thumbUrl
+        ];
+        if ($thumbFile) {
+            $payload['thumbnail'] = $thumbFile;
+        }
+
+        $res = admin_api('POST', '/admin/videos', $payload, true);
 
         if ($res['success']) {
             flash_set('success', 'Video "' . $title . '" added successfully.');
@@ -114,13 +120,28 @@ render_admin_header('Add Video', 'videos');
             <small class="form-hint">Supports Bunny.net Stream URLs, third-party embed URLs, direct .mp4 links, or full &lt;iframe&gt; embed codes.</small>
         </div>
 
-        <div class="form-group">
-            <label for="thumbnail">Video Thumbnail <span class="req">*</span></label>
-            <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required data-preview="thumbPreview">
-            <small class="form-hint">Recommended 16:9 JPG/PNG/WEBP (max 5MB).</small>
-            <div class="preview-box">
-                <img id="thumbPreview" src="" alt="Thumbnail preview" class="thumb-lg hidden">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="thumbnail">Upload Thumbnail Image</label>
+                <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-preview="thumbPreview">
+                <small class="form-hint">JPG, PNG, or WEBP (max 5MB).</small>
             </div>
+
+            <div class="form-group">
+                <label for="thumbnail_url">OR Thumbnail Image Link (URL)</label>
+                <input type="url" id="thumbnail_url" name="thumbnail_url"
+                       value="<?= e($_POST['thumbnail_url'] ?? '') ?>"
+                       placeholder="https://example.com/thumb.jpg"
+                       data-url-preview="thumbPreview">
+                <small class="form-hint">Paste an image URL instead of uploading a file.</small>
+            </div>
+        </div>
+
+        <div class="preview-box">
+            <img id="thumbPreview"
+                 src="<?= !empty($_POST['thumbnail_url']) ? e($_POST['thumbnail_url']) : '' ?>"
+                 alt="Thumbnail preview"
+                 class="thumb-lg <?= !empty($_POST['thumbnail_url']) ? '' : 'hidden' ?>">
         </div>
 
         <div class="form-group">
