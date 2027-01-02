@@ -37,7 +37,7 @@ function url(string $path = ''): string
 }
 
 /**
- * Build public URL for uploaded media
+ * Build public URL for uploaded media or external image URLs
  */
 function media_url(?string $path): string
 {
@@ -87,4 +87,17 @@ function format_date(?string $datetime): string
     if (!$datetime) return '';
     $ts = strtotime($datetime);
     return $ts ? date('M j, Y', $ts) : $datetime;
+}
+
+/**
+ * Safe text truncation (works even if php-mbstring is not installed)
+ */
+function truncate_text(?string $text, int $limit = 155): string
+{
+    $text = trim((string)($text ?? ''));
+    if ($text === '') return '';
+    if (function_exists('mb_strimwidth')) {
+        return mb_strimwidth($text, 0, $limit, '...');
+    }
+    return strlen($text) > $limit ? substr($text, 0, $limit - 3) . '...' : $text;
 }
